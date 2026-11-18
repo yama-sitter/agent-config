@@ -115,11 +115,7 @@
           },
           {
             "type": "command",
-            "command": "bash ~/.claude/hooks/block-commit-coauthor.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/block-pr-attribution.sh"
+            "command": "bash ~/.claude/hooks/block-claude-attribution.sh"
           },
           {
             "type": "command",
@@ -181,25 +177,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/check-bilingual-sync.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/check-bilingual-sync.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "MultiEdit",
+        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
             "type": "command",

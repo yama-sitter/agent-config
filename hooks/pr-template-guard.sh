@@ -10,10 +10,6 @@
 # 対象外（意図的に検査しない）:
 #   - --body-file: ファイル内容は検査しない
 #   - gh stack submit --auto: --body を持たず本文を自動生成するためブロックしない
-#
-# stdin: PreToolUse の JSON（.tool_input.command にコマンド文字列が入る）
-# exit 2 + stderr: ブロックし、理由を Claude に伝える
-# exit 0: 素通り
 
 PAYLOAD=$(cat)
 CMD=$(printf '%s' "$PAYLOAD" | jq -r '.tool_input.command // empty')

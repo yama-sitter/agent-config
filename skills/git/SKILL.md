@@ -150,7 +150,7 @@ If the project has a `CLAUDE.md` or `AGENTS.md` with a **Verification** section,
 git commit -F /private/tmp/claude/commit-msg.txt
 ```
 
-- NEVER use `$()` / backticks (e.g. HEREDOC) in `git commit` — the command misses `sandbox.excludedCommands`, SSH signing fails in the sandbox, and `hooks/block-git-commit-subst.sh` blocks it.
+- NEVER use `$()` / backticks (e.g. HEREDOC) in `git commit` — the command misses `sandbox.excludedCommands`, SSH signing fails in the sandbox, and `hooks/block-excluded-cmd-mix.sh` blocks it.
 
 ---
 

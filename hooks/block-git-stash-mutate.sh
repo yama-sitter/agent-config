@@ -6,10 +6,6 @@
 # 実行すると、このセッション開始前から存在していた無関係な stash を
 # 誤って適用・破棄し、他の作業と静かに衝突・消失させる恐れがある。
 # list/show/push/save は安全な操作のためブロックしない。
-#
-# stdin: PreToolUse の JSON（.tool_input.command にコマンド文字列が入る）
-# exit 2 + stderr: ブロックし、理由を Claude に伝える
-# exit 0: 素通り
 
 CMD=$(jq -r '.tool_input.command // empty')
 

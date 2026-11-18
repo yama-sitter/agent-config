@@ -6,10 +6,6 @@
 # （https://code.claude.com/docs/en/settings-reference#sandbox-excludedcommands）。
 # 除外コマンドに非除外コマンドやこれらの構文を混ぜると呼び出し全体がサンドボックス内で実行され、
 # ネットワーク拒否 / x509 / SSH 署名失敗 / ファイル読み取り失敗になる。
-#
-# stdin: PreToolUse の JSON（.tool_input.command にコマンド文字列が入る）
-# exit 2 + stderr: ブロックし、理由を Claude に伝える
-# exit 0: 素通り
 
 CMD=$(jq -r '.tool_input.command // empty')
 [ -z "$CMD" ] && exit 0
