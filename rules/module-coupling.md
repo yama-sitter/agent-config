@@ -31,6 +31,7 @@ A module knows only what it receives (arguments, props, inputs) and the modules 
 - A comment that names a module this one does not import, or describes how a caller behaves (e.g. "the caller passes a new function on every render")
 - A function received from the caller that the module invokes on its own timing (e.g. from an effect), so that a lint-disable or a comment about the function's identity becomes necessary
 - A lint-disable that exists only to cope with caller behavior
+- A flag that tells the module which situation the caller is in (e.g. `enabled`, `isControl`, `isExperiment`) so that it behaves differently. The caller decides whether to use the module or which values to pass; the module does not branch on the caller's situation
 
 ## When a sign appears
 
