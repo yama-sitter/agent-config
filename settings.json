@@ -81,7 +81,7 @@
       "~/.analyze"
     ]
   },
-  "model": "sonnet",
+  "model": "opusplan",
   "skillOverrides": {
     "analyze": "off",
     "tree": "off",
