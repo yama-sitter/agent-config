@@ -33,6 +33,11 @@
 !hooks/
 !hooks/**/*.sh
 
+# Codex
+!codex/
+!codex/AGENTS.md
+!codex/config.toml
+
 # セットアップスクリプト
 !install.sh
 
