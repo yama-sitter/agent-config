@@ -5,6 +5,7 @@
 ## Claude-specific
 
 - A subagent's or plan's recommendation does not override requirements the user has explicitly stated
+- State the reason for any new abstraction, layer, or utility in the plan before asking for approval
 - Brief each subagent precisely once and do not re-derive its findings after it reports back. Cap parallel subagents at roughly 5-8 unless the task genuinely requires more
 
 ## Bilingual Document Management
