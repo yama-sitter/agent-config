@@ -28,3 +28,12 @@ link() {
 
 link "$REPO_DIR" "$HOME/.claude"
 link "$REPO_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
+
+# config.toml は Codex が trust_level 等を自動追記するため、リンクせず初回のみコピーする
+CODEX_CONFIG="$HOME/.codex/config.toml"
+if [ -e "$CODEX_CONFIG" ]; then
+  echo "$CODEX_CONFIG は既に存在します（コピーしません）"
+else
+  cp "$REPO_DIR/codex/config.toml" "$CODEX_CONFIG"
+  echo "コピーしました: $CODEX_CONFIG"
+fi
