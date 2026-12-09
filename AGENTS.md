@@ -1,5 +1,3 @@
-# Codex Guidelines
-
 ## General
 
 - Ask clarifying questions ONLY when the user's intent is genuinely ambiguous — NEVER re-ask about requirements the user has already explicitly stated
@@ -13,7 +11,10 @@
 - Always respond in Japanese — applies to conversation text only, not to file edits
 - ALWAYS match the existing language of a file when editing — do not let conversation language override file language
 - Before starting a design dialogue or implementing an approved plan, check the repo's `docs/` directory and README.md and reference them if present
-- NEVER write code without having read the relevant source files in this session
+- NEVER write code without having read the relevant source files in this session — do not fill in file contents from memory
+
+<!--
+Codex-only section. Claude Code strips block HTML comments before loading this file (it reads the rules by `paths:` instead), so this costs it no context.
 
 ## Shared rules
 
@@ -25,3 +26,4 @@ These rule files are shared with Claude Code and live in `~/.claude/rules/`. Rea
 | `~/.claude/rules/test-guidelines.md` | Editing test files: `*.test.*` `*.spec.*` `*_test.*`, or files under `__tests__/` `test/` `tests/` |
 | `~/.claude/rules/citation-discipline.md` | Producing output with factual claims: replies, PR/issue bodies, commit messages, review findings |
 | `~/.claude/rules/document-writing.md` | Creating or editing documents people read: design docs, proposals, reports, READMEs |
+-->

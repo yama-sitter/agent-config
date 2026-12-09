@@ -36,7 +36,7 @@ link() {
 }
 
 link "$REPO_DIR" "$HOME/.claude"
-link "$REPO_DIR/codex/AGENTS.md" "$CODEX_HOME/AGENTS.md"
+link "$REPO_DIR/AGENTS.md" "$CODEX_HOME/AGENTS.md"
 
 # config.toml は Codex が trust_level 等を自動追記するため、リンクせず初回のみコピーする
 CODEX_CONFIG="$CODEX_HOME/config.toml"
