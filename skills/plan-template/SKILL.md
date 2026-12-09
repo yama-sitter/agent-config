@@ -55,4 +55,4 @@ This is separate from the `brainstorm` skill (design-phase dialogue, approach se
 
 ## Scaling
 
-3 or fewer files changed AND following existing patterns → Context, Summary table, and Verification only; other sections may be omitted. All other cases → all sections required.
+3 or fewer files changed AND following existing patterns → write only Goal, the Changes summary table, and Verification. Omit every other section. All other cases → all sections required.
