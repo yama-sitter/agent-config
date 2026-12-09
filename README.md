@@ -38,4 +38,4 @@ Run `install.sh` again. Broken links are re-created.
 
 ## Updating Codex
 
-`brew upgrade --cask codex` (not yet exercised: the installed 0.174.0 was the latest when checked).
+`brew upgrade --cask codex`
