@@ -309,10 +309,11 @@ Present the list of branches to be deleted and ask the user to choose (Claude Co
 
 For each confirmed branch:
 
-1. If worktree exists → `git worktree remove --force <path>`
+1. If worktree exists → `git worktree remove <path>` (never add `--force`)
+   - If it fails (uncommitted or untracked changes, locked worktree) → skip this branch: do not delete the branch, and report the worktree path and the error so the user can decide
 2. Delete branch → `git branch -D <branch>`
 
-Report the results.
+Report the results, listing skipped branches separately.
 
 ---
 
