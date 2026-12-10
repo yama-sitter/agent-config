@@ -2,7 +2,7 @@
 name: sub
 description: |
   Delegate a task to a subagent: build a self-contained brief from the arguments (or the conversation so far) and launch it immediately.
-  Use when: the user types `/sub [task]`, or asks to hand a task (investigation, large log/test output analysis, implementation) to a subagent.
+  Use when: the user invokes it (`/sub [task]` in Claude Code, `$sub [task]` in Codex), or asks to hand a task (investigation, large log/test output analysis, implementation) to a subagent.
   Do not use when: the task needs only a few tool calls, or the user wants to hand work to another session (-> handoff).
 user-invocable: true
 args: "[task]"
@@ -38,8 +38,10 @@ Rules:
 
 ## Launch
 
-Launch a `general-purpose` subagent via the Agent tool right away, without asking for confirmation. Reply with one line saying it was launched, then end the turn. Do not poll.
+Launch a fresh subagent with no conversation history (Claude Code: Agent tool, `general-purpose`; Codex: `spawn_agent` with `fork_turns: "none"`) right away, without asking for confirmation.
+
+After launching (Claude Code: reply with one line saying it was launched, then end the turn. Do not poll. Continue when the completion notification arrives; Codex: wait for it with `wait_agent`, then continue).
 
 ## Relay
 
-When the completion notification arrives, relay the subagent's report to the user in Japanese as-is. Do not re-verify or re-derive its findings.
+When the subagent finishes, relay its report to the user in Japanese as-is. Do not re-verify or re-derive its findings.

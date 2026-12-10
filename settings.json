@@ -137,6 +137,17 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/shared-skill-codex-guard.sh"
+          }
+        ]
+      }
+    ],
     "Notification": [
       {
         "hooks": [

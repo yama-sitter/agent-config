@@ -2,7 +2,7 @@
 name: eli
 description: |
   Explain a topic at a chosen age level — for someone who knows nothing about the topic. Age sets the depth of explanation, not the tone. Default age is 5 (dead-simple).
-  Use when: the user types `/eli [age] [topic]` (no age = 5; no topic = the preceding conversation's topic) or asks for a dead-simple or beginner-level explanation of how something works.
+  Use when: the user invokes it (`/eli [age] [topic]` in Claude Code, `$eli [age] [topic]` in Codex), or asks for a dead-simple or beginner-level explanation of how something works. With no age, use 5. With no topic, use the preceding conversation's topic.
   Do not use when: the user wants a detailed or technical deep-dive on the topic.
 user-invocable: true
 args: "[age] [topic]"
@@ -17,7 +17,7 @@ Arguments: $ARGUMENTS
 ## Parsing Arguments
 
 - If the first token is an integer, it is the age; everything after it is the topic.
-- Otherwise the age is 5 and the whole argument is the topic. Example: `/eli 3D printing` → age 5, topic "3D printing".
+- Otherwise the age is 5 and the whole argument is the topic. `/eli 3D printing` in Claude Code or `$eli 3D printing` in Codex means age 5, topic "3D printing".
 - If no topic is provided, explain the topic of the immediately preceding conversation. If there is no preceding conversation, ask what to explain.
 
 ## Age Levels

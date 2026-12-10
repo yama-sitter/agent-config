@@ -1,3 +1,6 @@
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 project_doc_fallback_filenames = ["CLAUDE.md"]
+
+[sandbox_workspace_write]
+writable_roots = ["~/.agent-memory"]

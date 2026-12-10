@@ -43,7 +43,7 @@ Present a brief summary of the shared understanding and confirm with the user.
 After the user confirms shared understanding, present these options:
 
 1. Proceed to implementation directly
-2. Enter Plan Mode (EnterPlanMode) for formal planning
+2. Enter plan mode for formal planning (Claude Code: EnterPlanMode; Codex: `/plan`)
 3. Save to agent-memory and end session
 
 If questioning was extensive or the change scope is large, recommend option 2 or 3.

@@ -2,7 +2,7 @@
 name: options
 description: |
   Have a fresh subagent lay out options for one decision, with pros/cons and a recommendation, free of this conversation's leanings.
-  Use when: the user types `/options [question]`, or asks for options compared with pros/cons and a recommendation for a single decision.
+  Use when: the user invokes it (`/options [question]` in Claude Code, `$options [question]` in Codex), or asks for options compared with pros/cons and a recommendation for a single decision.
   Do not use when: designing a feature end to end before implementation (-> brainstorm), or delegating a task that is not a decision (-> sub).
 user-invocable: true
 args: "[question]"
@@ -53,8 +53,10 @@ Evidence rule: cite every claim about the repo as `path:line` followed by a quot
 
 ## Launch
 
-Launch a `general-purpose` subagent via the Agent tool right away, without asking for confirmation. Reply with one line saying it was launched, then end the turn. Do not poll.
+Launch a fresh subagent with no conversation history (Claude Code: Agent tool, `general-purpose`; Codex: `spawn_agent` with `fork_turns: "none"`) right away, without asking for confirmation.
+
+After launching (Claude Code: reply with one line saying it was launched, then end the turn. Do not poll. Continue when the completion notification arrives; Codex: wait for it with `wait_agent`, then continue).
 
 ## Relay
 
-When the completion notification arrives, relay the subagent's report to the user in Japanese as-is, keeping its structure. Do not shorten, re-rank, re-verify, or add your own opinion.
+When the subagent finishes, relay its report to the user in Japanese as-is, keeping its structure. Do not shorten, re-rank, re-verify, or add your own opinion.

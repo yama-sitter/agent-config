@@ -38,6 +38,12 @@ link() {
 link "$REPO_DIR" "$HOME/.claude"
 link "$REPO_DIR/AGENTS.md" "$CODEX_HOME/AGENTS.md"
 
+# Codex と共有するスキル（Codex は ~/.agents/skills を読む）
+SHARED_SKILLS=(eli grill-me handoff git agent-memory options trial sub)
+for s in "${SHARED_SKILLS[@]}"; do
+  link "$REPO_DIR/skills/$s" "$HOME/.agents/skills/$s"
+done
+
 # config.toml は Codex が trust_level 等を自動追記するため、リンクせず初回のみコピーする
 CODEX_CONFIG="$CODEX_HOME/config.toml"
 if [ -L "$CODEX_CONFIG" ] && [ ! -e "$CODEX_CONFIG" ]; then

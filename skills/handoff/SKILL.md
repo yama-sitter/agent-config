@@ -1,8 +1,8 @@
 ---
 name: handoff
 description: |
-  Write a self-contained prompt for handing a task to another Claude session, and show it in chat.
-  Use when: the user types `/handoff [task]`, or asks for a prompt/instructions to give to another session.
+  Write a self-contained prompt for handing a task to another agent session (Claude Code or Codex), and show it in chat.
+  Use when: the user invokes it (`/handoff [task]` in Claude Code, `$handoff [task]` in Codex), or asks for a prompt/instructions to give to another session.
   Do not use when: the user wants the task run now by a subagent (-> sub).
 user-invocable: true
 args: "[task]"

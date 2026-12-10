@@ -5,7 +5,7 @@ Personal configuration for Claude Code, shared with Codex CLI where it makes sen
 Caveats before you change anything:
 
 - `AGENTS.md` is the single source of the shared rules. Edit shared rules there only. Claude-only rules go under "## Claude-specific" in `CLAUDE.md`, which imports `AGENTS.md` with `@AGENTS.md`.
-- `~/.codex/config.toml` is copied once, not linked, because Codex appends machine-specific entries to it. Changing `codex/config.toml` does not update machines that already have a copy.
+- Codex appends machine-specific entries to `~/.codex/config.toml`, so `install.sh` copies the file on first setup. If you already have a copy, apply the `[sandbox_workspace_write]` setting below by hand.
 - Never symlink `~/.codex` as a directory. It holds `auth.json` and session data. `install.sh` links files individually.
 
 ## How the files connect
@@ -15,12 +15,20 @@ AGENTS.md (shared rules)
    ^ symlink                  ^ imported by "@AGENTS.md"
 ~/.codex/AGENTS.md            CLAUDE.md (Claude-only rules)
 
+skills/<name>/ (shared skill)
+   ^ symlink                  ^ via the ~/.claude repository symlink
+~/.agents/skills/<name>/      ~/.claude/skills/<name>/
+
 codex/config.toml --(copied once by install.sh)--> ~/.codex/config.toml
 ```
 
+`install.sh` links `eli`, `grill-me`, `handoff`, `git`, `agent-memory`, `options`, `trial`, and `sub` into `~/.agents/skills`. Invoke them as `/name` in Claude Code or `$name` in Codex CLI.
+
+Edit shared skills under `skills/<name>/`. When a step needs a tool-specific instruction, put both variants on the same line using `(Claude Code: …; Codex: …)`. The Claude Code `PostToolUse` hook reports missing `Codex:` annotations on lines containing Claude-specific tool names after `Edit` or `Write`.
+
 ## Setup on a new machine
 
-1. Clone this repository and run `./install.sh`. It links `~/.claude` and `$CODEX_HOME/AGENTS.md` (`CODEX_HOME` defaults to `~/.codex`), and copies `codex/config.toml` if `~/.codex/config.toml` does not exist yet.
+1. Clone this repository and run `./install.sh`. It links `~/.claude`, the shared skills, and `$CODEX_HOME/AGENTS.md` (`CODEX_HOME` defaults to `~/.codex`). It copies `codex/config.toml` if the destination does not exist yet.
 2. Install Codex CLI and log in: `brew install --cask codex`, then `codex login`.
 3. In Claude Code, enable the plugin for delegating to Codex:
    ```
@@ -31,6 +39,13 @@ codex/config.toml --(copied once by install.sh)--> ~/.codex/config.toml
    ```
 
 `install.sh` stops with a message instead of overwriting when the target is a real file, or when `~/.codex/config.toml` is a broken symlink.
+
+If you already have a Codex config, add this setting to `~/.codex/config.toml` so Codex can save `agent-memory` files. If the table or array already exists, add `"~/.agent-memory"` alongside any existing writable roots.
+
+```toml
+[sandbox_workspace_write]
+writable_roots = ["~/.agent-memory"]
+```
 
 ## After moving the repository
 

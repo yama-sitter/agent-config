@@ -7,7 +7,7 @@ description: |
   Do not use for worktree operations — use the tree skill instead.
 user-invocable: true
 args: "subcommand [subcommand...] [args]"
-allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git push:*), Bash(git rev-parse:*), Bash(git fetch:*), Bash(git worktree:*), Bash(gh pr create:*), Read, AskUserQuestion
+allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*), Bash(git push:*), Bash(git rev-parse:*), Bash(git fetch:*), Bash(git worktree:*), Bash(gh pr create:*), Read, AskUserQuestion # (Claude Code: skill tool permissions; Codex: use the session's tools and permissions)
 ---
 
 # Git Skill
@@ -15,6 +15,8 @@ allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*), Bash(git
 Git operations with automatic guideline enforcement.
 
 ## Subcommands
+
+In Codex, invoke as `$git <subcommand>`.
 
 | Command                     | Description                             |
 | --------------------------- | --------------------------------------- |
@@ -47,7 +49,7 @@ Create a new branch following Git Guidelines naming conventions.
 ### 1. Get description
 
 - If `description` argument is provided → use it directly
-- If no argument → AskUserQuestion: "どのような作業を行いますか？作業内容を教えてください"
+- If no argument, ask for a description (Claude Code: AskUserQuestion; Codex: ask in plain text and end the turn). Use "どのような作業を行いますか？作業内容を教えてください".
 
 ### 2. Generate branch name
 
@@ -70,7 +72,7 @@ Analyze the description and generate a branch name following Git Guidelines (`<t
 
 ### 3. User approval
 
-Use AskUserQuestion to present the recommended branch name + 1-2 alternatives:
+Ask the user to choose from the recommended branch name and 1-2 alternatives (Claude Code: AskUserQuestion; Codex: `request_user_input` if available, otherwise list numbered options in plain text and end the turn).
 
 - Option 1: Recommended name (with `(Recommended)` label)
 - Option 2-3: Alternative names (different type or summary wording)
@@ -114,7 +116,7 @@ Review the diff content and group changed files by purpose (one logical intent p
 - If all changes share a single purpose → select all files for this commit
 - If changes span multiple unrelated purposes:
   1. Identify each purpose and the files belonging to it
-  2. Present the grouping to the user via AskUserQuestion:
+  2. Ask the user to choose a group (Claude Code: AskUserQuestion; Codex: `request_user_input` if available, otherwise list numbered options in plain text and end the turn).
      - Show each group with its purpose and file list
      - Ask which group to commit now (the rest remain unstaged for subsequent commits)
      - Example: "変更が複数の目的に分かれています。どのグループをコミットしますか？"
@@ -144,7 +146,7 @@ If the project has a `CLAUDE.md` or `AGENTS.md` with a **Verification** section,
   - Language: Japanese
   - Do **NOT** add `Co-Authored-By` footer
   - The message must reflect only the staged changes, not all changes in the working tree
-- Write the message with the Write tool to `/private/tmp/claude/commit-msg.txt`, then commit with `-F`:
+- Write the message to `/private/tmp/claude/commit-msg.txt`, then commit with `-F`:
 
 ```bash
 git commit -F /private/tmp/claude/commit-msg.txt
@@ -211,7 +213,7 @@ Check whether an upstream tracking branch exists. This command may fail — do *
 git rev-parse --abbrev-ref --symbolic-full-name @{u}
 ```
 
-- Command fails (non-zero exit code) → AskUserQuestion: "リモートにプッシュされていません。先にプッシュしますか？"
+- Command fails (non-zero exit code) → ask the user whether to push (Claude Code: AskUserQuestion; Codex: `request_user_input` if available, otherwise list numbered options in plain text and end the turn). Use "リモートにプッシュされていません。先にプッシュしますか？".
   - Yes → execute `/git push` flow, then continue
   - No → stop
 - Output is a remote ref → check if local is ahead:
@@ -246,7 +248,7 @@ Search for a PR template in order:
 3. `<repo-root>/pull_request_template.md`
 4. `<repo-root>/PULL_REQUEST_TEMPLATE.md`
 
-Use the Read tool to check each path. If found, read the template content and use it as the PR body structure.
+Check each path. If found, read the template content and use it as the PR body structure.
 
 ### 6. Draft PR
 
@@ -298,7 +300,7 @@ Check if any [gone] branch has an associated worktree.
 
 ### 4. Confirm with user
 
-Present the list of branches to be deleted using AskUserQuestion:
+Present the list of branches to be deleted and ask the user to choose (Claude Code: AskUserQuestion; Codex: `request_user_input` if available, otherwise list numbered options in plain text and end the turn).
 
 - Show branch names and whether they have associated worktrees
 - "以下のブランチを削除します。よろしいですか？"
@@ -317,6 +319,6 @@ Report the results.
 ## Notes
 
 - **No force operations**: This skill never uses `--force` on push or destructive git operations.
-- **No rebase**: Never run `git rebase` / `rebase --continue` / `rebase --abort` via Bash — a PreToolUse hook (`hooks/block-git-rebase.sh`) blocks these because the sandbox can't create `.git/rebase-merge/` dotfiles, which corrupts rebase state. Ask the user to run `! git rebase <args>` instead.
+- **No rebase**: Never run `git rebase`, `git rebase --continue`, or `git rebase --abort` through shell commands. Ask the user to run the corresponding command (Claude Code: use the `!` prefix because `hooks/block-git-rebase.sh` blocks these commands to protect rebase state; Codex: run it in their terminal).
 - **Worktree operations**: Use the `/tree` skill for worktree management. `/git branch` only creates branches in the current repository.
-- **No unnecessary `cd`**: Bash tool preserves the working directory between calls. Do not prepend `cd <path> &&` to git commands when the current working directory is already within the target repository. Only use `cd` when the user explicitly requests an operation on a different repository.
+- **No unnecessary `cd`**: Run shell commands from the current repository. Set the working directory explicitly when the user requests an operation on a different repository.

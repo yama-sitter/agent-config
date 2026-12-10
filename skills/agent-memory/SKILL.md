@@ -27,7 +27,7 @@ A persistent memory space for storing knowledge that survives across conversatio
 
 ## Save Workflow
 
-Content composition and file writing are delegated to a subagent to keep Write tool output out of the main conversation context. The main agent handles extraction and decision-making; the subagent handles formatting and persistence.
+Content composition and file writing are delegated to a subagent to keep file-writing output out of the main conversation context. The main agent handles extraction and decision-making; the subagent handles formatting and persistence.
 
 1. **Determine what to save**: Identify what to save from the conversation context or `<description>` argument. Extract:
    - Scope (repository name or `general`), topic name, and filename
@@ -51,7 +51,7 @@ Content composition and file writing are delegated to a subagent to keep Write t
    - If a closely related memory exists, decide whether to update it or create a new file (ask the user if unclear)
    - Pass `mode: new` or `mode: update` (with the existing file path) to Step 3
 
-3. **Delegate to subagent**: Launch a `general-purpose` subagent via the Agent tool with the following prompt template. Replace `{placeholders}` with actual values from Steps 1-2.
+3. **Delegate to subagent**: Launch a fresh subagent with no conversation history (Claude Code: Agent tool, `general-purpose`; Codex: `spawn_agent` with `fork_turns: "none"`). Use the following prompt template and replace `{placeholders}` with actual values from Steps 1-2. In Codex, use `wait_agent` to collect the result before confirming.
 
    ```
    You are a memory writer agent for the agent-memory system.
@@ -81,13 +81,13 @@ Content composition and file writing are delegated to a subagent to keep Write t
    1. If source memories are specified, read them and embed necessary context into the note
    2. If mode is "update", read the existing file first and incorporate its content
    3. Compose the full markdown file: frontmatter + expanded prose from the key points
-   4. Write the file (Write tool creates parent directories automatically)
+   4. Write the file, creating parent directories if needed
    5. Return ONLY: status (success | failure), path, summary, reason (if failure)
    ```
 
 4. **Confirm**: Display the result based on the subagent's return:
    - `success`: display the saved path and summary to the user
-   - `failure`: display the error reason and suggest falling back to a direct Write
+   - `failure`: display the error reason and suggest writing the file directly
 
 ## Search Workflow
 
@@ -105,9 +105,9 @@ Content composition and file writing are delegated to a subagent to keep Write t
 
 1. **List scopes**: Run `ls ~/.agent-memory/` to retrieve the list of scopes
    - If there is only one scope, skip and auto-select it
-   - If there are multiple scopes, use AskUserQuestion to let the user choose
+   - If there are multiple scopes, ask the user to choose a scope (Claude Code: AskUserQuestion; Codex: `request_user_input` if available, otherwise list numbered options in plain text and end the turn)
 2. **List topics**: Display the directory listing (date + topic name) within the selected scope
-   - Use AskUserQuestion to let the user choose a topic
+   - Ask the user to choose a topic (Claude Code: AskUserQuestion; Codex: `request_user_input` if available, otherwise list numbered options in plain text and end the turn)
 3. **Show detail**: Read and display the full content of the files in the selected topic
    - If there are multiple files, show the file list and let the user choose
 

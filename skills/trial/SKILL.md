@@ -2,7 +2,7 @@
 name: trial
 description: |
   Test a proposal whose effect is uncertain by having fresh subagents run an example task under it, judge the actual outputs against criteria fixed beforehand, and adjust the proposal until it converges.
-  Use when: the user types `/trial [proposal]`, or doubts a proposal (instruction wording, config, implementation) and wants it tried on an example and tuned from the results.
+  Use when: the user invokes it (`/trial [proposal]` in Claude Code, `$trial [proposal]` in Codex), or doubts a proposal (instruction wording, config, implementation) and wants it tried on an example and tuned from the results.
   Do not use when: the user wants an independent review of finished work, or wants a task simply delegated (-> sub).
 user-invocable: true
 args: "[proposal]"
@@ -30,14 +30,14 @@ Then launch without asking for confirmation (the worktree questions in Isolation
 
 - Real files: read only. Never edit, create or delete them.
 - Keep the working copy of the proposal in a temp directory outside the repo (`mktemp -d`). All adjustments go there.
-- A trial that must write inside the repo runs in an `isolation: "worktree"` agent.
-  - Before the first such launch, ask with AskUserQuestion (options: run it in a worktree / skip this trial). Launch only if they choose to run it.
-  - When the loop ends, ask with AskUserQuestion (options: delete / keep) about the worktrees left behind. Only if they choose delete, run `git worktree remove --force <path>` and `git branch -D <branch>` for each. Otherwise leave them.
+- Isolate any trial that must write inside the repo (Claude Code: run it in an `isolation: "worktree"` agent; Codex: an isolated worktree agent is not available. Tell the user this trial needs repo writes and skip it).
+  - Before the first such launch, ask the user to choose whether to run it in a worktree or skip it (Claude Code: AskUserQuestion; Codex: skip trials that need repo writes). Launch only if they choose to run it.
+  - When the loop ends, ask the user to choose whether to delete or keep any trial worktrees (Claude Code: AskUserQuestion; Codex: skip this step because no trial worktrees were created). Only if they choose delete, run `git worktree remove --force <path>` and `git branch -D <branch>` for each. Otherwise leave them.
 - Forbidden in every trial: git commit/push, `gh`, network writes, memory saves. If a trial needs one, report that trial as untestable.
 
 ## Trial brief
 
-Launch a fresh `general-purpose` subagent each round via the Agent tool. Write the brief in English, terse.
+Launch a fresh subagent with no conversation history each round (Claude Code: Agent tool, `general-purpose`; Codex: `spawn_agent` with `fork_turns: "none"`). Write the brief in English, terse.
 
 Give:
 
@@ -50,7 +50,7 @@ Always give the report format and scope boundary, even when the proposal is itse
 
 Do not give: the hypothesis, expected result, criteria, the fact that this is a test, or earlier rounds.
 
-After launching, end the turn. Do not poll. Continue when the completion notification arrives.
+After launching (Claude Code: end the turn. Do not poll. Continue when the completion notification arrives; Codex: wait for it with `wait_agent`, then continue).
 
 ## Judge
 
