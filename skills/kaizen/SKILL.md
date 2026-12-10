@@ -10,7 +10,7 @@ description: |
     - `diagnose`: Analyze and present improvement ideas only. Does not implement
     - `plan`: Analyze and save the approved plan to agent-memory. Executable across sessions
     - `apply [path]`: Implement an improvement. From plan file if path given, else from conversation
-    - `commit`: Commit kaizen changes to claude-config repository
+    - `commit`: Commit kaizen changes to agent-config repository
 user-invocable: true
 ---
 
@@ -27,7 +27,7 @@ Invoked when a failure is detected. A subagent performs analysis → idea genera
 - ALWAYS save improvement records to agent-memory after implementation
 - ALWAYS deduplicate: merge into existing rules instead of adding redundant new ones
 - NEVER propose improvement ideas with ICE score below 700 — they are noise, not signal
-- In the commit subcommand, NEVER prefix git write commands with `cd <path> &&` or `git -C <path>` — they do not match `sandbox.excludedCommands` and fail in the sandbox. Instead `cd ~/.claude/skills` in a separate Bash call (an allowed directory inside claude-config, so cwd persists), then run commands starting with `git add` / `git commit`, using `git commit -m "<title>" -m "<body>"` or `git commit -F <file>` without `$()` / backticks (`dangerouslyDisableSandbox` is ignored when unsandboxed commands are disallowed)
+- In the commit subcommand, NEVER prefix git write commands with `cd <path> &&` or `git -C <path>` — they do not match `sandbox.excludedCommands` and fail in the sandbox. Instead `cd ~/.claude/skills` in a separate Bash call (an allowed directory inside agent-config, so cwd persists), then run commands starting with `git add` / `git commit`, using `git commit -m "<title>" -m "<body>"` or `git commit -F <file>` without `$()` / backticks (`dangerouslyDisableSandbox` is ignored when unsandboxed commands are disallowed)
 
 ## Argument Routing
 
@@ -38,7 +38,7 @@ Invoked when a failure is detected. A subagent performs analysis → idea genera
 | `plan`         | Save plan: Phase 1 → Phase 2 → Confirmation Gate → Save Plan (stop. Guide user to `/kaizen apply <path>`) |
 | `apply`        | Implementation only: Identify approved idea from conversation → Phase 3 → Record                          |
 | `apply <path>` | Implementation from plan: Read plan file → Phase 3 → Record                                               |
-| `commit`       | Commit to claude-config: Detect changes → Generate commit message → Commit (auto or manual fallback)      |
+| `commit`       | Commit to agent-config: Detect changes → Generate commit message → Commit (auto or manual fallback)       |
 
 ## Workflow
 
@@ -291,31 +291,31 @@ Save the improvement record output by Phase 3 subagent using the agent-memory sk
 - Directory: `<YYYY-MM-DD>_kaizen-<failure-summary>/`
 - File: `improvement.md`
 
-After saving, display: **`/kaizen commit` で claude-config にコミットできます**
+After saving, display: **`/kaizen commit` で agent-config にコミットできます**
 
-### Commit to claude-config (main agent) `(commit)`
+### Commit to agent-config (main agent) `(commit)`
 
-Commit kaizen changes to the claude-config repository.
+Commit kaizen changes to the agent-config repository.
 
-**claude-config path**: `~/Sources/github.com/yama-sitter/claude-config`
+**agent-config path**: `~/.claude`
 
 **Steps:**
 
-1. Detect changed files in claude-config:
-   - Modified/deleted: `cd <path> && git diff --name-only`
-   - Untracked (new files): `cd <path> && git ls-files --others --exclude-standard`
+1. Detect changed files in agent-config:
+   - Modified/deleted: `cd ~/.claude && git diff --name-only`
+   - Untracked (new files): `cd ~/.claude && git ls-files --others --exclude-standard`
 2. If no changes detected, display "コミット対象の変更がありません" and stop
 3. Generate commit message:
    - Follow the commit message format in `~/.claude/skills/git/SKILL.md` (`/git commit` → Step 5: `<type>: <summary>` + blank line + body, Japanese)
    - Source: Phase 3 improvement record if in conversation, otherwise diff output
    - NEVER invent a custom format (e.g., `kaizen(scope): ...` is prohibited)
-4. Enter claude-config with a persistent cwd:
-   - Run `cd ~/.claude/skills` as a standalone Bash call (`~/.claude` symlinks to claude-config and `~/.claude/skills` is in `additionalDirectories`, so cwd persists; `cd` into the claude-config root does NOT persist from other projects)
-   - In a separate Bash call run `git rev-parse --show-toplevel`. If the output is not the claude-config path, skip to Step 6 without attempting `git add` / `git commit`
+4. Enter agent-config with a persistent cwd:
+   - Run `cd ~/.claude/skills` as a standalone Bash call (`~/.claude` symlinks to agent-config and `~/.claude/skills` is in `additionalDirectories`, so cwd persists; `cd` into the agent-config root does NOT persist from other projects)
+   - In a separate Bash call run `git rev-parse --show-toplevel` and compare its output with `(cd ~/.claude && pwd -P)`. If either command fails or the paths differ, skip to Step 6 without attempting `git add` / `git commit`
 5. Commit — every command MUST start with `git add` / `git commit` (no `cd ... &&`, no `git -C`, no `$()` / backticks):
    - `git add`: `git add :/<file> :/<file> ...` (`:/` = repo-root pathspec; Step 1 paths are root-relative)
    - `git commit`: `git commit -m "<title>" -m "<body>"`, or Write the message to `/private/tmp/claude/commit-msg.txt` and run `git commit -F /private/tmp/claude/commit-msg.txt`
-6. If Step 4 verification fails, or `git add` / `git commit` fails, present one combined `!` command for the user (e.g. `! cd ~/Sources/github.com/yama-sitter/claude-config && git add <files> && git commit -F /private/tmp/claude/commit-msg.txt`). NEVER retry variants of the failed command
+6. If Step 4 verification fails, or `git add` / `git commit` fails, present one combined `!` command for the user (e.g. `! cd ~/.claude && git add <files> && git commit -F /private/tmp/claude/commit-msg.txt`). NEVER retry variants of the failed command
 
 ## Completion
 
@@ -351,4 +351,4 @@ Commit kaizen changes to the claude-config repository.
 
 ### commit
 
-- Kaizen changes committed to claude-config
+- Kaizen changes committed to agent-config
