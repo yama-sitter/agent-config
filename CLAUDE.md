@@ -17,10 +17,6 @@ When a plan is approved in Plan Mode, or the user asks you to implement a plan f
 3. When Codex finishes, find the plugin root with `ls -d ~/.claude/plugins/cache/openai-codex/codex/*/ | tail -1` and run: `node <root>/scripts/codex-companion.mjs adversarial-review --wait "<plan path> is the approved plan. Review the implementation against it and report every deviation."`
 4. Read only the findings. Decide accept or reject for each and tell the user why. Send accepted findings back with `codex:codex-rescue` and `--resume`. If Codex cannot resume the thread, start a fresh thread with `--write` and pass the plan path plus the accepted findings.
 
-## Bilingual Document Management
-
-See `rules/skill-bilingual.md` for the policy on bilingual document management (English primary + Japanese mirror).
-
 ## Plan Mode Rules
 
 - When writing a plan in Plan Mode, ALWAYS load the `plan-template` skill first and follow its structure

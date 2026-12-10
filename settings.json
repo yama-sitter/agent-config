@@ -178,17 +178,6 @@
           }
         ]
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/check-bilingual-sync.sh"
-          }
-        ]
-      }
     ]
   },
   "enableArtifact": false,
