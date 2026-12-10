@@ -17,7 +17,16 @@ If a topic or plan is provided as an argument, begin questioning immediately fro
 
 ## Question Format
 
-For each question, provide your recommended answer with reasoning. At decision points where multiple valid approaches exist, present options with trade-offs and mark your recommendation.
+Number each question and put your recommendation on its own line:
+
+```
+Q<n>: <question>
+→ Recommended: <your recommended answer> — <reasoning>
+```
+
+At decision points where multiple valid approaches exist, present options with trade-offs and mark your recommendation. Phrase the recommendation so the user can adopt it by replying "as recommended" (推奨どおり) — never rely on a bare "yes", which can read as the opposite of the recommendation when the question is phrased negatively.
+
+"I don't know" is a valid answer. Record that decision as open instead of filling it with a guess, and move on.
 
 ## Exit Condition
 
@@ -43,6 +52,7 @@ If questioning was extensive or the change scope is large, recommend option 2 or
 
 - Ask only one question per message — asking multiple questions at once is bewildering
 - Do not ask questions answerable by exploring the codebase — explore it yourself
+- Finding facts is your job; making decisions is the user's. Never settle a decision yourself because the facts you found point to one answer — present those facts as reasoning for your recommendation and ask
 - Do not produce design documents or formal specs (use brainstorm for that)
 - Do not proceed to the next question without the user's response
 - Do not skip the transition choice — always present options when questioning is complete
