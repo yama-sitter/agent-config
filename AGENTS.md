@@ -13,6 +13,14 @@
 - Before starting a design dialogue or implementing an approved plan, check the repo's `docs/` directory and README.md and reference them if present
 - NEVER write code without having read the relevant source files in this session — do not fill in file contents from memory
 
+## Skills
+
+Applies when creating or changing a skill under `skills/` in the claude-config repository (`~/.claude`).
+
+- Skills are shared with Codex by default. Add every skill to either `SHARED_SKILLS` or `CLAUDE_ONLY_SKILLS` in `install.sh`
+- Make a skill Claude-only only when its core function depends on a Claude Code-specific mechanism (Plan Mode, hooks, worktree tools, etc.) with no Codex equivalent. Write the reason as a one-line comment on its `CLAUDE_ONLY_SKILLS` entry. The reason `未移行` is reserved for existing skills; never use it for a new skill
+- For a shared skill, create `agents/openai.yaml` with `interface.display_name`, and write each tool-specific step with both variants on the same line: `(Claude Code: …; Codex: …)`
+
 <!--
 Codex-only section. Claude Code strips block HTML comments before loading this file (it reads the rules by `paths:` instead), so this costs it no context.
 

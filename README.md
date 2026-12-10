@@ -24,7 +24,9 @@ codex/config.toml --(copied once by install.sh)--> ~/.codex/config.toml
 
 `install.sh` links `eli`, `grill-me`, `handoff`, `git`, `agent-memory`, `options`, `trial`, and `sub` into `~/.agents/skills`. Invoke them as `/name` in Claude Code or `$name` in Codex CLI.
 
-Edit shared skills under `skills/<name>/`. When a step needs a tool-specific instruction, put both variants on the same line using `(Claude Code: …; Codex: …)`. The Claude Code `PostToolUse` hook reports missing `Codex:` annotations on lines containing Claude-specific tool names after `Edit` or `Write`.
+Shared skills use `(Claude Code: …; Codex: …)` for tool-specific steps. The Claude Code `PostToolUse` hook reports missing `Codex:` annotations on lines containing Claude-specific tool names after `Edit` or `Write`.
+
+The [Skills section of `AGENTS.md`](AGENTS.md#skills) describes how skills are written and classified. `install.sh` stops if it finds a skill under `skills/` that appears in neither `SHARED_SKILLS` nor `CLAUDE_ONLY_SKILLS`.
 
 ## Setup on a new machine
 

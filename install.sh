@@ -35,11 +35,34 @@ link() {
   echo "シンボリックリンクを作成しました: $target -> $src"
 }
 
+# Codex と共有するスキル（Codex は ~/.agents/skills を読む）
+SHARED_SKILLS=(eli grill-me handoff git agent-memory options trial sub)
+CLAUDE_ONLY_SKILLS=(
+  kaizen # Claude Code の hooks / settings.json / CLAUDE.md を編集する
+  plan-template # Claude Code の Plan Mode と plan-template-inject hook に依存する
+  tree # EnterWorktree と .claude/tree-preview-state.json に依存する
+  analyze # 未移行
+  brainstorm # 未移行
+  cowrite # 未移行
+  research # 未移行
+)
+
+for skill_file in "$REPO_DIR"/skills/*/SKILL.md; do
+  [ -f "$skill_file" ] || continue
+  skill_dir="${skill_file%/SKILL.md}"
+  skill_name="${skill_dir##*/}"
+  for s in "${SHARED_SKILLS[@]}" "${CLAUDE_ONLY_SKILLS[@]}"; do
+    if [ "$skill_name" = "$s" ]; then
+      continue 2
+    fi
+  done
+  echo "エラー: スキル $skill_name が SHARED_SKILLS にも CLAUDE_ONLY_SKILLS にも分類されていません"
+  exit 1
+done
+
 link "$REPO_DIR" "$HOME/.claude"
 link "$REPO_DIR/AGENTS.md" "$CODEX_HOME/AGENTS.md"
 
-# Codex と共有するスキル（Codex は ~/.agents/skills を読む）
-SHARED_SKILLS=(eli grill-me handoff git agent-memory options trial sub)
 for s in "${SHARED_SKILLS[@]}"; do
   link "$REPO_DIR/skills/$s" "$HOME/.agents/skills/$s"
 done
