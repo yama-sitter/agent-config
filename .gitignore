@@ -23,6 +23,8 @@
 !skills/**/SKILL.md
 !skills/**/references/
 !skills/**/references/**
+!skills/**/agents/
+!skills/**/agents/openai.yaml
 
 # 設計参考資料（root 直下の .md のみ。docs/superpowers/ 等のサブディレクトリは除外を維持）
 !docs/
