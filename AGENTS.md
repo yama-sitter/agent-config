@@ -31,6 +31,7 @@ These rule files are shared with Claude Code and live in `~/.claude/rules/`. Rea
 | Rule file | When |
 | --- | --- |
 | `~/.claude/rules/module-coupling.md` | Editing `*.ts` `*.tsx` `*.mts` `*.cts` `*.js` `*.jsx` `*.mjs` `*.cjs` `*.sh` `*.bash` files |
+| `~/.claude/rules/code-comments.md` | Writing or editing comments in `*.ts` `*.tsx` `*.mts` `*.cts` `*.js` `*.jsx` `*.mjs` `*.cjs` `*.sh` `*.bash` `*.rb` `*.rake` `*.erb` files |
 | `~/.claude/rules/test-guidelines.md` | Editing test files: `*.test.*` `*.spec.*` `*_test.*`, or files under `__tests__/` `test/` `tests/` |
 | `~/.claude/rules/citation-discipline.md` | Producing output with factual claims: replies, PR/issue bodies, commit messages, review findings |
 | `~/.claude/rules/document-writing.md` | Creating or editing documents people read: design docs, proposals, reports, READMEs |
