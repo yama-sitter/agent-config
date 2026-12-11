@@ -38,7 +38,7 @@ Rules:
 
 ## Launch
 
-Launch a fresh subagent with no conversation history (Claude Code: Agent tool, `general-purpose`; Codex: `spawn_agent` with `fork_turns: "none"`) right away, without asking for confirmation.
+Launch a fresh subagent with no conversation history (Claude Code: Agent tool, `general-purpose`, `model: "sonnet"`; Codex: `spawn_agent` with `fork_turns: "none"`) right away, without asking for confirmation.
 
 After launching (Claude Code: reply with one line saying it was launched, then end the turn. Do not poll. Continue when the completion notification arrives; Codex: wait for it with `wait_agent`, then continue).
 
