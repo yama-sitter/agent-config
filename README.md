@@ -4,7 +4,7 @@ Personal configuration for Claude Code, shared with Codex CLI where it makes sen
 
 Caveats before you change anything:
 
-- `AGENTS.md` is the single source of the shared rules. Edit shared rules there only. Claude-only rules go under "## Claude-specific" in `CLAUDE.md`, which imports `AGENTS.md` with `@AGENTS.md`.
+- `AGENTS.md` is the shared entry point. Keep general instructions there and put task-specific procedures in `docs/`. Claude-only rules go under "## Claude-specific" in `CLAUDE.md`, which imports `AGENTS.md` with `@AGENTS.md`.
 - Codex appends machine-specific entries to `~/.codex/config.toml`, so `install.sh` copies the file on first setup. If you already have a copy, apply the `[sandbox_workspace_write]` setting below by hand.
 - Never symlink `~/.codex` as a directory. It holds `auth.json` and session data. `install.sh` links files individually.
 
@@ -26,7 +26,7 @@ codex/config.toml --(copied once by install.sh)--> ~/.codex/config.toml
 
 Shared skills use `(Claude Code: …; Codex: …)` for tool-specific steps. The Claude Code `PostToolUse` hook reports missing `Codex:` annotations on lines containing Claude-specific tool names after `Edit` or `Write`.
 
-The [Skills section of `AGENTS.md`](AGENTS.md#skills) describes how skills are written and classified. `install.sh` stops if it finds a skill under `skills/` that appears in neither `SHARED_SKILLS` nor `CLAUDE_ONLY_SKILLS`.
+The [skill authoring guide](docs/skill-authoring.md) covers how to write and classify skills. `install.sh` stops if it finds a skill under `skills/` that appears in neither `SHARED_SKILLS` nor `CLAUDE_ONLY_SKILLS`.
 
 ## Setup on a new machine
 

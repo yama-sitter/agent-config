@@ -13,13 +13,13 @@
 - Before starting a design dialogue or implementing an approved plan, check the repo's `docs/` directory and README.md and reference them if present
 - NEVER write code without having read the relevant source files in this session — do not fill in file contents from memory
 
+## Design Changes
+
+When changing module boundaries, abstractions, state ownership, or existing behavior, read `~/.claude/docs/design-principles.md` and use it to check the diff before finishing.
+
 ## Skills
 
-Applies when creating or changing a skill under `skills/` in the agent-config repository (`~/.claude`).
-
-- Skills are shared with Codex by default. Add every skill to either `SHARED_SKILLS` or `CLAUDE_ONLY_SKILLS` in `install.sh`
-- Make a skill Claude-only only when its core function depends on a Claude Code-specific mechanism (Plan Mode, hooks, worktree tools, etc.) with no Codex equivalent. Write the reason as a one-line comment on its `CLAUDE_ONLY_SKILLS` entry. The reason `未移行` is reserved for existing skills; never use it for a new skill
-- For a shared skill, create `agents/openai.yaml` with `interface.display_name`, and write each tool-specific step with both variants on the same line: `(Claude Code: …; Codex: …)`
+Before creating or changing a skill under `skills/` in this repository, read and follow `~/.claude/docs/skill-authoring.md`.
 
 <!--
 Codex-only section. Claude Code strips block HTML comments before loading this file (it reads the rules by `paths:` instead), so this costs it no context.
@@ -37,18 +37,5 @@ These rule files are shared with Claude Code and live in `~/.claude/rules/`. Rea
 
 ## Implementing an approved plan file
 
-When: you are asked to implement an approved plan file (a Markdown plan with Goal / Changes / Verification sections).
-
-- Implement only what the plan states. Do not commit.
-- Stop condition: a choice would change the plan's Goal, the files listed in Changes, or the outcome of a Verification command, and the plan does not settle it. This includes the case where following the plan as written would not achieve its Goal, or would contradict an existing pattern in files of the same kind (for example, a different input format).
-- When the stop condition holds: stop the whole task. Keep edits already made. Do not run Verification. End your final message with three parts: "Completed" (list), "Not started" (list), and the decision in this format:
-
-  ### Design Decision: [topic]
-  [What needs to be decided — one sentence]
-  - **A)** [option and its concrete outcome]
-  - **B)** [option and its concrete outcome]
-  [Trade-offs — brief]
-
-- For any other choice: follow the existing codebase pattern, decide, and list it under "Decisions made" in your final message.
-- If you did not stop: run every Verification command and report each result.
+Before implementing an approved Markdown plan with Goal, Changes, and Verification sections, read and follow `~/.claude/docs/approved-plan-implementation.md`.
 -->
